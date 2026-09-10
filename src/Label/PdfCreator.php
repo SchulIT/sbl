@@ -60,6 +60,9 @@ readonly class PdfCreator {
             ...array_fill(0, $request->offset, null)
         );
 
+        $idx = 1;
+        $count = count($copies);
+
         foreach ($copies as $copy) {
             $x = $pdf->GetX();
             $y = $pdf->GetY();
@@ -111,10 +114,12 @@ readonly class PdfCreator {
                 $column++;
             }
 
-            if($row === $label->getRows() + 1) {
+            if($row === $label->getRows() + 1 && $idx < $count) {
                 $pdf->AddPage();
                 $row = 1;
             }
+
+            $idx++;
         }
 
         $this->bookCopyRepository->commit();
