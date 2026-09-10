@@ -34,6 +34,11 @@
                             <div class="flex-fill">
                                 <p class="mb-1">
                                     <a href="{{ path('book_copy', { uuid: checkout.bookCopy.uuid}) }}">{{ book.title }}</a>
+
+                                    {% if book.barcodeTitle is not empty %}
+                                        <span class="badge text-bg-secondary"><i class="fas fa-barcode"></i> {{ book.barcodeTitle }}</span>
+                                    {% endif %}
+
                                     <a class="badge text-bg-primary text-decoration-none" href="{{ path('book_copy', { uuid: checkout.bookCopy.uuid }) }}"><i class="fas fa-barcode"></i> {{ checkout.bookCopy.barcodeId }}</a>
 
                                     {% if book.subtitle is not empty %}
@@ -94,7 +99,13 @@
                                 <div class="flex-fill">
                                     <p class="mb-1">
                                         <a href="{{ path('book_copy', { uuid: checkout.bookCopy.uuid}) }}">{{ book.title }}</a>
+
+                                        {% if book.barcodeTitle is not empty %}
+                                            <span class="badge text-bg-secondary"><i class="fas fa-barcode"></i> {{ book.barcodeTitle }}</span>
+                                        {% endif %}
+
                                         <a class="badge text-bg-primary text-decoration-none" href="{{ path('book_copy', { uuid: checkout.bookCopy.uuid }) }}"><i class="fas fa-barcode"></i> {{ checkout.bookCopy.barcodeId }}</a>
+
                                         {% if book.subtitle is not empty %}
                                             <span class="text-muted d-block">{{ book.subtitle }}</span>
                                         {% endif %}
