@@ -64,7 +64,7 @@
 
                             {% if is_granted('return', checkout.bookCopy) %}
                                 <div class="buttons">
-                                    <a href="{{ path('return', { copies: checkout.bookCopy.uuid }) }}" class="btn btn-primary btn-sm">{{ 'actions.return'|trans }}</a>
+                                    <a href="{{ path('return', { copies: checkout.bookCopy.id }) }}" class="btn btn-primary btn-sm">{{ 'actions.return'|trans }}</a>
                                 </div>
                             {% endif %}
                         </div>
