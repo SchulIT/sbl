@@ -116,7 +116,7 @@ checkouts:
 
 checkout:
   label: Ausleihe
-  success: Ausleihe erfolgreich abgeschlossen
+  success: "Ausleihe von %count% Exemplaren erfolgreich abgeschlossen"
   preview:
     label: Vorschau
   ok: Das Exemplar kann ausgeliehen werden.
@@ -344,3 +344,13 @@ activation:
   success: '%count% Bücher wurden erfolgreich aktiviert'
 
 not_available: N/A
+
+swap:
+  label: Büchertausch
+  help: In dieser Maske kann eine Rückgabe mit gleichzeitiger Ausleiher für einen Entleiher vorgenommen werden. Der Entleiher wird anhand der Rückgaben ermittelt. Es wird nicht geprüft, ob dieselben Bücher ausgegeben wie zurückgegeben werden.
+  return_copies: Exemplare (Rücknahme)
+  checkout_copies: Exemplare (Ausleihe)
+  success: '%return% Bücher wurden zurückgegeben und %checkedout% Bücher wurden ausgeliehen'
+  errors:
+    borrower_not_found: Entleiher konnte nicht ermittelt werden.
+    borrower_ambiguous: Die Rücknahme-Exemplare wurde verschiedenen Personen oder niemandem ausgeliehen.

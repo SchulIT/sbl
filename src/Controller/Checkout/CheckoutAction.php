@@ -12,12 +12,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CheckoutAction extends AbstractController {
     public function __construct(
         private readonly CheckoutManager $checkoutManager,
         private readonly StudentSelectorJsonGenerator $studentSelectorJsonGenerator,
-        private readonly HttpUtils $httpUtils
+        private readonly HttpUtils $httpUtils,
+        private readonly TranslatorInterface $translator
     ) {
 
     }
@@ -32,8 +34,10 @@ class CheckoutAction extends AbstractController {
         $form->handleRequest($request);
 
         if($form->isSubmitted() && $form->isValid()) {
-            $this->checkoutManager->bulkCheckout($checkout);
-            $this->addFlash('success', 'checkout.success');
+            $result = $this->checkoutManager->bulkCheckout($checkout);
+            $this->addFlash('success', $this->translator->trans('checkout.success', [
+                '%count%' => $result->copies
+            ]));
 
             return $this->redirectToRoute('show_borrower', [
                 'uuid' => $checkout->borrower->getUuid()

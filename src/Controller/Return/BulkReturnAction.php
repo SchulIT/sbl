@@ -40,18 +40,18 @@ class BulkReturnAction extends AbstractController {
         $form->handleRequest($request);
 
         if($form->isSubmitted() && $form->isValid()) {
-            $borrower = $this->checkoutManager->bulkReturn($return);
+            $result = $this->checkoutManager->bulkReturn($return);
 
             $this->addFlash('success', $translator->trans('return.success', [
-                '%count%' => count($return->copies)
+                '%count%' => $result->copies
             ]));
 
-            if($borrower === null) {
+            if($result->borrower === null) {
                 return $this->redirectToRoute('return');
             }
 
             return $this->redirectToRoute('show_borrower', [
-                'uuid' => $borrower->getUuid()
+                'uuid' => $result->borrower->getUuid()
             ]);
         }
 

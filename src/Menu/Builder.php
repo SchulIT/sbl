@@ -38,6 +38,13 @@ readonly class Builder {
                 ->setExtra('icon', 'fa fa-reply');
         }
 
+        if($this->authorizationChecker->isGranted(CheckoutVoter::CHECKOUT) && $this->authorizationChecker->isGranted(CheckoutVoter::RETURN)) {
+            $menu->addChild('swap.label', [
+                'route' => 'swap'
+            ])
+                ->setExtra('icon', 'fa fa-shuffle');
+        }
+
         if($this->authorizationChecker->isGranted('ROLE_BOOKS_ADMIN')) {
             $menu->addChild('return_date.label', [
                 'route' => 'return_date'

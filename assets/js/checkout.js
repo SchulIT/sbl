@@ -20,8 +20,7 @@ function getCopies($select) {
     return $select.value.split(',');
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-    let $preview = document.getElementById('preview');
+for(let $preview of document.querySelectorAll('[data-preview]')) {
     let $select = document.querySelector($preview.getAttribute('data-select'));
 
     new TomSelect($select, {
@@ -41,10 +40,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     let $user = document.querySelector('#bulk_checkout_request_borrower');
 
     if($user === null) {
-        return;
+        continue;
     }
 
     $user.addEventListener('change',  () => {
         $select.tomselect.focus();
     });
-});
+}
