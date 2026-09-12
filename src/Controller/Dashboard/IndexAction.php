@@ -8,6 +8,8 @@ use App\Repository\BookRepositoryInterface;
 use App\Repository\BorrowerRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
+use App\Sorting\CheckoutStrategy;
+use App\Sorting\Sorter;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +22,7 @@ class IndexAction extends AbstractController {
                                 private readonly BorrowerRepositoryInterface $borrowerRepository,
                                 private readonly BookRepositoryInterface $bookRepository,
                                 private readonly BookCopyRepositoryInterface $bookCopyRepository,
+                                private readonly Sorter $sorter,
                                 private readonly DateHelper $dateHelper) {
 
     }
@@ -36,7 +39,10 @@ class IndexAction extends AbstractController {
         $currentCheckouts = [ ];
 
         foreach($user->getAssociatedBorrowers() as $borrower) {
-            $currentCheckouts[$borrower->getId()] = $this->checkoutRepository->findActiveByBorrower($borrower);
+            $activeCheckoutsForBorrower = $this->checkoutRepository->findActiveByBorrower($borrower);
+            $this->sorter->sort($activeCheckoutsForBorrower, CheckoutStrategy::class);
+
+            $currentCheckouts[$borrower->getId()] = $activeCheckoutsForBorrower;
         }
 
         return $this->render('dashboard/index.html.twig', [
