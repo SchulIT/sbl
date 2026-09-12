@@ -38,6 +38,12 @@ interface BorrowerRepositoryInterface extends TransactionalRepositoryInterface {
     public function findAll(): array;
 
     /**
+     * @param string $grade
+     * @return Borrower[]
+     */
+    public function findAllByGrade(string $grade): array;
+
+    /**
      * @param string[] $emailsOrExternalIds
      * @return Borrower[]
      */

@@ -97,6 +97,15 @@ checkouts:
 
   expected_return_date: Erwartete Rückgabe
 
+  matrix:
+    label: Matrix-Übersicht
+    legend:
+      green: Aktive Ausleihe
+      yellow: Keine aktive Ausleihe
+      red: Überfällige Ausleihe
+      multiple: Wenn mehrere Icons pro Buch vorhanden sind, ist das Buch mehrfach ausgeliehen.
+
+
   bulk:
     counter:
     selected: ausgewählt
@@ -214,7 +223,8 @@ settings:
       help: Hier kann das Etikett ausgewählt werden, was standardmäßig verwendet wird. Dieses wird beim Drucken automatisch vorausgewählt.
 
 select:
-  grade: Alle Klassen
+  grade: Klasse auswählen
+  all_grades: Alle Klassen
   type: Alle Arten
   borrower: Entleiher auswählen
   copy: Exemplar durch Barcode auswählen

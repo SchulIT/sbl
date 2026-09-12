@@ -87,6 +87,19 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             );
     }
 
+    public function findAllByGrade(string $grade): array {
+        return $this->em->getRepository(Borrower::class)
+            ->findBy(
+                [
+                    'grade' => $grade
+                ],
+                [
+                    'lastname' => 'asc',
+                    'firstname' => 'asc'
+                ]
+            );
+    }
+
     public function findGrades(): array {
         $qb = $this->em->createQueryBuilder()
             ->select('DISTINCT p.grade')

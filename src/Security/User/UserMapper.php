@@ -48,9 +48,9 @@ class UserMapper extends AbstractUserMapper {
      */
     private function mapUserFromArray(User $user, array $data): User {
         $username = $data[ClaimTypes::COMMON_NAME];
-        $firstname = $data[ClaimTypes::GIVEN_NAME];
-        $lastname = $data[ClaimTypes::SURNAME];
-        $email = $data[ClaimTypes::EMAIL_ADDRESS];
+        $firstname = $data[ClaimTypes::GIVEN_NAME] ?? '';
+        $lastname = $data[ClaimTypes::SURNAME] ?? '';
+        $email = $data[ClaimTypes::EMAIL_ADDRESS] ?? '';
         $roles = $data[static::ROLES_ASSERTION_NAME] ?? [ ];
         $rawStudentEmailAddresses = $data[SamlClaimTypes::EXTERNAL_ID];
 

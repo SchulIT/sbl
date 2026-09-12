@@ -1,0 +1,135 @@
+{% extends "main.html.twig" %}
+
+{% block title %}{{ 'checkouts.matrix.label'|trans }}{% endblock %}
+
+{% block breadcrumb %}
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('dashboard') }}">{{ 'dashboard.label'|trans }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('checkouts') }}">{{ 'checkouts.label'|trans }}</a> </li>
+        <li class="breadcrumb-item active">{{ 'checkouts.matrix.label'|trans }}</li>
+    </ol>
+{% endblock %}
+
+{% block importmap %}
+    {{ importmap(['app', 'bulk', 'confirm']) }}
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid px-0">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex">
+                            <div class="flex-fill">
+                                <form method="get" class="row row-cols-lg-auto g-1 align-items-center">
+                                    <div class="col">
+                                        <select name="grade" class="form-select form-select-sm" data-trigger="submit">
+                                            <option value="">{{ 'select.grade'|trans }}</option>
+                                            {% for gradeName in grades %}
+                                                <option value="{{ gradeName }}" {% if gradeName == grade %}selected{% endif %}>{{ gradeName }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="col text-success">
+                                        <i class="fas fa-check"></i> = {{ 'checkouts.matrix.legend.green'|trans }}
+                                    </div>
+
+                                    <div class="col text-warning">
+                                        <i class="fas fa-times"></i> = {{ 'checkouts.matrix.legend.yellow'|trans }}
+                                    </div>
+
+                                    <div class="col text-danger">
+                                        <i class="fas fa-exclamation-triangle"></i> = {{ 'checkouts.matrix.legend.red'|trans }}
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="ms-auto">
+                                <a href="{{ path('checkouts') }}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-arrow-left"></i> {{ 'actions.back'|trans }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if overview == null %}
+                        <div class="card-body">
+                            <div class="bs-callout bs-callout-info mt-0 mb-0">
+                                <h5>{{ 'info.label'|trans }}</h5>
+                                <p>{{ 'checkouts.empty'|trans }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="card-header">
+                            <div class="text-muted">
+                                <i class="fas fa-info-circle"></i> {{ 'checkouts.matrix.legend.multiple'|trans }}
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table card-table">
+                                <colgroup>
+                                    <col>
+                                    {% for book in overview.books %}
+                                        <col class="column-md">
+                                    {% endfor %}
+                                </colgroup>
+
+                                <thead>
+                                <tr>
+                                    <th>{{ 'label.lastname'|trans }}, {{ 'label.firstname'|trans }}</th>
+                                    {% for book in overview.books %}
+                                        <th class="text-center">
+                                            {% if book.coverFileName is not empty %}
+                                                <img src="{{ vich_uploader_asset(book, 'cover') }}" class="me-2 align-self-start cover cover-small" alt="">
+                                            {% endif %}
+
+                                            {% if book.barcodeTitle is not empty %}
+                                                <span class="badge text-bg-secondary">
+                                                    <i class="fas fa-barcode"></i> {{ book.barcodeTitle }}
+                                                </span>
+                                            {% else %}
+                                                {{ book.title }}
+                                            {% endif %}
+                                        </th>
+                                    {% endfor %}
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                {% for borrowerCheckouts in overview.borrowerCheckouts %}
+                                    <tr>
+                                        <td>
+                                            {{ borrowerCheckouts.borrower.lastname }}, {{ borrowerCheckouts.borrower.firstname }}
+                                        </td>
+
+                                        {% for book in overview.books %}
+                                            <td class="text-center">
+                                                {% set checkouts = borrowerCheckouts.activeBookCheckoutForBook(book) %}
+
+                                                {% for checkout in checkouts %}
+                                                    {% if checkout.isOverdue(today) %}
+                                                        <i class="fas fa-exclamation-triangle text-danger"></i>
+                                                    {% else %}
+                                                        <i class="fas fa-check text-success"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+
+                                                {% if checkouts|length == 0 %}
+                                                    <i class="fas fa-times text-warning"></i>
+                                                {% endif %}
+                                            </td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
