@@ -29,9 +29,6 @@ class BulkSwapAction extends AbstractController {
         Request $request,
 
     ): Response {
-        $this->denyAccessUnlessGranted(CheckoutVoter::RETURN);
-        $this->denyAccessUnlessGranted(CheckoutVoter::CHECKOUT);
-
         $swap = new BulkSwapRequest();
 
         $form = $this->createForm(BulkSwapRequestType::class, $swap);

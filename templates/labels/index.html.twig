@@ -17,13 +17,17 @@
                 <div class="filter flex-fill"></div>
 
                 <div class="actions ms-auto">
-                    <a href="{{ path('download_pdf_labels') }}" class="btn btn-outline-primary btn-sm">
-                        <i class="fas fa-download"></i> {{ 'labels.download.label'|trans }}
-                    </a>
+                    {% if is_granted('generate-pdf-label') %}
+                        <a href="{{ path('download_pdf_labels') }}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-download"></i> {{ 'labels.download.label'|trans }}
+                        </a>
+                    {% endif %}
 
-                    <a href="{{ path('add_label') }}" class="btn btn-primary btn-sm">
-                        <i class="fas fa-plus"></i> {{ 'labels.add.label'|trans }}
-                    </a>
+                    {% if is_granted('add-label') %}
+                        <a href="{{ path('add_label') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i> {{ 'labels.add.label'|trans }}
+                        </a>
+                    {% endif %}
                 </div>
             </div>
             {% if labels|length == 0 %}
@@ -60,13 +64,17 @@
                                 {{ label.description }}
                             </td>
                             <td>
-                                <a href="{{ path('edit_label', { uuid: label.uuid })}}" class="btn btn-outline-primary btn-sm" title="{{ 'actions.edit'|trans }}">
-                                    <i class="fa fa-edit"></i>
-                                </a>
+                                {% if is_granted('edit', label) %}
+                                    <a href="{{ path('edit_label', { uuid: label.uuid })}}" class="btn btn-outline-primary btn-sm" title="{{ 'actions.edit'|trans }}">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                {% endif %}
 
-                                <a href="{{ path('remove_label', { uuid: label.uuid })}}" class="btn btn-outline-danger btn-sm" title="{{ 'actions.remove'|trans }}">
-                                    <i class="fa fa-trash"></i>
-                                </a>
+                                {% if is_granted('remove', label) %}
+                                    <a href="{{ path('remove_label', { uuid: label.uuid })}}" class="btn btn-outline-danger btn-sm" title="{{ 'actions.remove'|trans }}">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                {% endif %}
                             </td>
                         </tr>
                     {% endfor %}

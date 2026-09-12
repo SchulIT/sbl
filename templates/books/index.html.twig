@@ -138,9 +138,11 @@
                                     {{ reports[book.id].notAvailableCount }}
                                 </td>
                                 <td class="align-middle">
-                                    <a href="{{ path('show_book', { uuid: book.uuid}) }}" class="btn btn-outline-primary btn-sm" title="{{ 'books.copies.label'|trans }}">
-                                        <i class="fas fa-book-open"></i>
-                                    </a>
+                                    {% if is_granted('show', book) %}
+                                        <a href="{{ path('show_book', { uuid: book.uuid}) }}" class="btn btn-outline-primary btn-sm" title="{{ 'books.copies.label'|trans }}">
+                                            <i class="fas fa-book-open"></i>
+                                        </a>
+                                    {% endif %}
 
                                     {% if is_granted('edit', book) %}
                                         <a href="{{ path('edit_book', { uuid: book.uuid })}}" class="btn btn-outline-primary btn-sm" title="{{ 'actions.edit'|trans }}">

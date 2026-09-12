@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class MatrixAction extends AbstractController {
 
@@ -22,11 +23,10 @@ class MatrixAction extends AbstractController {
     }
 
     #[Route('/checkout/matrix', name: 'matrix')]
+    #[IsGranted(CheckoutVoter::SHOW_ANY)]
     public function __invoke(
         #[MapQueryParameter(name: 'grade', filter: FILTER_DEFAULT, flags: FILTER_FLAG_EMPTY_STRING_NULL | FILTER_NULL_ON_FAILURE)] string|null $grade = null,
     ): Response {
-        $this->denyAccessUnlessGranted(CheckoutVoter::SHOW_ANY);
-
         $overview = null;
 
         if($grade !== null) {

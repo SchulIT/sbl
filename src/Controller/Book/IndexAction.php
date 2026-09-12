@@ -6,11 +6,13 @@ use App\Book\AvailabilityReportGenerator;
 use App\Repository\BookCopyRepositoryInterface;
 use App\Repository\BookRepositoryInterface;
 use App\Repository\PaginationQuery;
+use App\Security\Voter\BookVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class IndexAction extends AbstractController {
     public function __construct(private readonly BookRepositoryInterface $repository,
@@ -20,13 +22,12 @@ class IndexAction extends AbstractController {
     }
 
     #[Route('/book', name: 'books')]
+    #[IsGranted(BookVoter::SHOW_ANY)]
     public function __invoke(
         #[MapQueryParameter] int $page = 1,
         #[MapQueryParameter] int $limit = 25,
         #[MapQueryParameter(name: 'q', filter: FILTER_DEFAULT, flags: FILTER_FLAG_EMPTY_STRING_NULL | FILTER_NULL_ON_FAILURE)] string|null $searchQuery = null,
     ): Response {
-        $this->denyAccessUnlessGranted('ROLE_BOOKS_ADMIN');
-
         $books = $this->repository->find(new PaginationQuery(page: $page, limit: $limit), $searchQuery);
 
         if(!empty($searchQuery) && count($books) === 1) {

@@ -17,10 +17,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class ShowAction extends AbstractController {
 
     #[Route('/book/{uuid}', name: 'show_book')]
+    #[IsGranted(BookVoter::SHOW, 'book')]
     public function show(
         #[MapEntity(mapping: ['uuid' => 'uuid'])] Book $book,
         Request $request,
@@ -31,8 +33,6 @@ class ShowAction extends AbstractController {
         #[MapQueryParameter] int $limit = 25,
         #[MapQueryParameter(name: 'not_printed')] bool $onlyNotPrinted = false
     ): Response {
-        $this->denyAccessUnlessGranted(BookVoter::SHOW, $book);
-
         $createRequest = new BookCopyCreateRequest();
         $createRequest->book = $book;
         $createForm = $this->createForm(BookCopyCreateRequestType::class, $createRequest);

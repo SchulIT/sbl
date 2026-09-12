@@ -19,9 +19,8 @@ class AddAction extends AbstractController {
     }
 
     #[Route('/book/add', name: 'add_book')]
+    #[IsGranted(BookVoter::ADD)]
     public function __invoke(Request $request): Response {
-        $this->denyAccessUnlessGranted(BookVoter::ADD);
-
         $book = new Book();
         $form = $this->createForm(BookType::class, $book);
         $form->handleRequest($request);

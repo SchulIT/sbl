@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class EditAction extends AbstractController {
 
@@ -19,9 +20,11 @@ class EditAction extends AbstractController {
     }
 
     #[Route('/book/copy/{uuid}/edit', name: 'edit_book_copy')]
-    public function edit(#[MapEntity(mapping: ['uuid' => 'uuid'])] BookCopy $bookCopy, Request $request): Response {
-        $this->denyAccessUnlessGranted(BookCopyVoter::EDIT, $bookCopy);
-
+    #[IsGranted(BookCopyVoter::EDIT, 'bookCopy')]
+    public function edit(
+        #[MapEntity(mapping: ['uuid' => 'uuid'])] BookCopy $bookCopy,
+        Request $request
+    ): Response {
         $form = $this->createForm(BookCopyType::class, $bookCopy);
         $form->handleRequest($request);
 

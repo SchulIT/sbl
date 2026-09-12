@@ -14,6 +14,7 @@ class BookCopyVoter extends Voter {
     public const string ADD = 'add-book-copy';
     public const string EDIT = 'edit';
     public const string REMOVE = 'remove';
+    public const string SHOW = 'show';
     public const string CHECKOUT = 'checkout';
     public const string RETURN = 'return';
 
@@ -26,7 +27,7 @@ class BookCopyVoter extends Voter {
     protected function supports(string $attribute, mixed $subject): bool {
         return $attribute === self::ADD
             || $attribute === self::ACTIVATE
-            || ($subject instanceof BookCopy && in_array($attribute, [self::EDIT, self::REMOVE, self::CHECKOUT, self::RETURN]));
+            || ($subject instanceof BookCopy && in_array($attribute, [self::EDIT, self::REMOVE, self::CHECKOUT, self::RETURN, self::SHOW]));
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
@@ -48,6 +49,9 @@ class BookCopyVoter extends Voter {
 
             case self::ACTIVATE:
                 return $this->canActivate($token);
+
+            case self::SHOW:
+                return $this->canShow($token);
         }
 
         throw new LogicException('This code should not be reached!');
@@ -78,5 +82,9 @@ class BookCopyVoter extends Voter {
     private function canReturn(TokenInterface $token, BookCopy $copy): bool {
         return $this->accessDecisionManager->decide($token, ['ROLE_LENDER'])
             && $copy->canCheckout() === true;
+    }
+
+    private function canShow(TokenInterface $token): bool {
+        return $this->accessDecisionManager->decide($token, ['ROLE_LENDER']);
     }
 }

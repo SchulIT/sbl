@@ -5,6 +5,7 @@ namespace App\Controller\ReturnDate;
 use App\Checkout\ReturnDateSetter;
 use App\Checkout\SetReturnDateRequest;
 use App\Form\SetReturnDateRequestType;
+use App\Security\Voter\CheckoutVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +16,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class SetReturnDateAction extends AbstractController {
 
     #[Route('/return_date', name: 'return_date')]
-    #[IsGranted('ROLE_BOOKS_ADMIN')]
+    #[IsGranted(CheckoutVoter::RETURN_DATE)]
     public function __invoke(
         ReturnDateSetter $returnDateSetter,
         Request $request,

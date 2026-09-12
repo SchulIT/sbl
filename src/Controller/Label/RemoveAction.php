@@ -4,23 +4,28 @@ namespace App\Controller\Label;
 
 use App\Entity\LabelTemplate;
 use App\Repository\LabelRepositoryInterface;
+use App\Security\Voter\LabelVoter;
 use SchulIT\CommonBundle\Form\ConfirmType;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class RemoveAction extends AbstractController {
 
-    public function __construct(private readonly LabelRepositoryInterface $repository) {
-
-    }
+    public function __construct(
+        private readonly LabelRepositoryInterface $repository
+    ) { }
 
     #[Route('/labels/{uuid}/remove', name: 'remove_label')]
-    public function __invoke(#[MapEntity(mapping: ['uuid' => 'uuid'])] LabelTemplate $label, Request $request, LabelRepositoryInterface $labelRepository): Response {
-        $this->denyAccessUnlessGranted('ROLE_BOOKS_ADMIN');
-
+    #[IsGranted(LabelVoter::REMOVE, 'label')]
+    public function __invoke(
+        #[MapEntity(mapping: ['uuid' => 'uuid'])] LabelTemplate $label,
+        Request $request,
+        LabelRepositoryInterface $labelRepository
+    ): Response {
         $form = $this->createForm(ConfirmType::class, [], [
             'message' => 'labels.remove.confirm',
             'message_parameters' => [

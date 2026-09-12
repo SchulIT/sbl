@@ -2,7 +2,6 @@
 
 namespace App\Controller\Borrower;
 
-use App\Controller\Book\AddAction;
 use App\Form\BorrowerImportType;
 use App\Import\Borrower\CsvImporter;
 use App\Security\Voter\BorrowerVoter;
@@ -10,14 +9,17 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class ImportAction extends AbstractController {
 
 
     #[Route('/borrower/import', name: 'import_borrowers')]
-    public function __invoke(Request $request, CsvImporter $csvImporter): Response {
-        $this->denyAccessUnlessGranted(BorrowerVoter::IMPORT);
-
+    #[IsGranted(BorrowerVoter::IMPORT)]
+    public function __invoke(
+        Request $request,
+        CsvImporter $csvImporter
+    ): Response {
         $form = $this->createForm(BorrowerImportType::class);
         $form->handleRequest($request);
 

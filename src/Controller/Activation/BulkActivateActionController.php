@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class BulkActivateActionController extends AbstractController {
@@ -24,9 +25,10 @@ class BulkActivateActionController extends AbstractController {
     }
 
     #[Route('/activation', name: 'bulk_activate')]
-    public function __invoke(Request $request): Response {
-        $this->denyAccessUnlessGranted(BookCopyVoter::ACTIVATE);
-
+    #[IsGranted(BookCopyVoter::ACTIVATE)]
+    public function __invoke(
+        Request $request
+    ): Response {
         $activationRequest = new BulkActivationRequest();
         $activationRequest->copies = $this->httpUtils->parseCharacterSeparatedRequestParamAsIntArray($request, 'copies');
         $form = $this->createForm(BulkActivationRequestType::class, $activationRequest);

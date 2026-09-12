@@ -13,6 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class RemoveAction extends AbstractController {
@@ -25,9 +26,11 @@ class RemoveAction extends AbstractController {
     }
 
     #[Route('/borrower/{uuid}/remove', name: 'remove_borrower')]
-    public function remove(#[MapEntity(mapping: ['uuid' => 'uuid'])] Borrower $borrower, Request $request): Response {
-        $this->denyAccessUnlessGranted(BorrowerVoter::REMOVE, $borrower);
-
+    #[IsGranted(BorrowerVoter::REMOVE, 'borrower')]
+    public function remove(
+        #[MapEntity(mapping: ['uuid' => 'uuid'])] Borrower $borrower,
+        Request $request
+    ): Response {
         $form = $this->createForm(ConfirmType::class, [], [
             'message' => 'borrowers.remove.confirm',
             'message_parameters' => [

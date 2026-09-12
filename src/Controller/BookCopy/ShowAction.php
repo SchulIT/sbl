@@ -4,14 +4,17 @@ namespace App\Controller\BookCopy;
 
 use App\Entity\BookCopy;
 use App\Entity\Checkout;
+use App\Security\Voter\BookCopyVoter;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class ShowAction extends AbstractController {
     #[Route('/book/copy/{uuid}', name: 'book_copy')]
+    #[IsGranted(BookCopyVoter::SHOW, 'copy')]
     public function __invoke(
         #[MapEntity(mapping: ['uuid' => 'uuid'])] BookCopy $copy,
         DateHelper $dateHelper

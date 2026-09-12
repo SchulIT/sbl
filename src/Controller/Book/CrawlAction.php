@@ -10,13 +10,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class CrawlAction extends AbstractController {
 
     #[Route('/book/metadata/{isbn}/crawl', name: 'xhr_crawl_book')]
+    #[IsGranted(BookVoter::ADD)]
     public function __invoke(string $isbn, BookMetadataCrawler $crawler): JsonResponse {
-        $this->denyAccessUnlessGranted(BookVoter::ADD);
-
         try {
             $metadata = $crawler->crawl($isbn);
             return new JsonResponse($metadata);

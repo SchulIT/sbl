@@ -8,12 +8,14 @@ use App\Label\DownloadLabelsRequest;
 use App\Label\PdfCreator;
 use App\Repository\BookCopyRepositoryInterface;
 use App\Repository\LabelRepositoryInterface;
+use App\Security\Voter\LabelVoter;
 use App\Settings\AppSettings;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class GeneratePdfAction extends AbstractController {
 
@@ -22,14 +24,13 @@ class GeneratePdfAction extends AbstractController {
     }
 
     #[Route('/labels/pdf', name: 'download_pdf_labels')]
+    #[IsGranted(LabelVoter::PDF)]
     public function download(
         Request $request,
         HttpUtils $httpUtils,
         AppSettings $appSettings,
         LabelRepositoryInterface $labelRepository
     ): Response {
-        $this->denyAccessUnlessGranted('ROLE_BOOKS_ADMIN');
-
         $downloadRequest = new DownloadLabelsRequest();
 
         if($appSettings->defaultLabelTemplate !== null) {

@@ -42,23 +42,29 @@
                                 </form>
                             </div>
                             <div class="actions">
-                                <button type="button" class="btn btn-outline-primary btn-sm"
-                                        data-bulk-id="copy"
-                                        data-url="{{ path('download_pdf_labels') }}"
-                                        data-param-name="copies">
-                                    <i class="fas fa-barcode"></i> {{ 'labels.download.label'|trans }}
-                                </button>
+                                {% if is_granted('generate-pdf-label') %}
+                                    <button type="button" class="btn btn-outline-primary btn-sm"
+                                            data-bulk-id="copy"
+                                            data-url="{{ path('download_pdf_labels') }}"
+                                            data-param-name="copies">
+                                        <i class="fas fa-barcode"></i> {{ 'labels.download.label'|trans }}
+                                    </button>
+                                {% endif %}
 
-                                <button type="button" class="btn btn-outline-primary btn-sm"
-                                        data-bulk-id="copy"
-                                        data-url="{{ path('bulk_activate') }}"
-                                        data-param-name="copies">
-                                    <i class="fas fa-check"></i> {{ 'activation.label'|trans }}
-                                </button>
+                                {% if is_granted('activate-book-copy') %}
+                                    <button type="button" class="btn btn-outline-primary btn-sm"
+                                            data-bulk-id="copy"
+                                            data-url="{{ path('bulk_activate') }}"
+                                            data-param-name="copies">
+                                        <i class="fas fa-check"></i> {{ 'activation.label'|trans }}
+                                    </button>
+                                {% endif %}
 
-                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-create-copies">
-                                    <i class="fas fa-plus"></i> {{ 'books.copies.add.label'|trans }}
-                                </button>
+                                {% if is_granted('add-book-copy') %}
+                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-create-copies">
+                                        <i class="fas fa-plus"></i> {{ 'books.copies.add.label'|trans }}
+                                    </button>
+                                {% endif %}
                             </div>
                         </div>
                     </div>

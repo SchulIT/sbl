@@ -13,6 +13,7 @@ class BookVoter extends Voter {
     public const string EDIT = 'edit';
     public const string REMOVE = 'remove';
     public const string SHOW = 'show';
+    public const string SHOW_ANY = 'show-any-book';
 
     public function __construct(private readonly AccessDecisionManagerInterface $accessDecisionManager) {
 
@@ -20,10 +21,15 @@ class BookVoter extends Voter {
 
     protected function supports(string $attribute, mixed $subject): bool {
         return $attribute === self::ADD
+            || $attribute === self::SHOW_ANY
             || ($subject instanceof Book && in_array($attribute, [self::EDIT, self::REMOVE, self::SHOW]));
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
+        if($attribute === self::SHOW || $attribute === self::SHOW_ANY) {
+            return $this->accessDecisionManager->decide($token, [ 'ROLE_LENDER' ]) || $this->accessDecisionManager->decide($token, [ 'ROLE_BOOK_ADMIN' ]);
+        }
+
         return $this->accessDecisionManager->decide($token, ['ROLE_BOOKS_ADMIN']);
     }
 }

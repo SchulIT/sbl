@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class AddAction extends AbstractController {
 
@@ -19,9 +20,10 @@ class AddAction extends AbstractController {
     }
 
     #[Route('/borrower/add', name: 'add_borrower')]
-    public function __invoke(Request $request): Response {
-        $this->denyAccessUnlessGranted(BorrowerVoter::ADD);
-
+    #[IsGranted(BorrowerVoter::ADD)]
+    public function __invoke(
+        Request $request
+    ): Response {
         $borrower = new Borrower();
         $form = $this->createForm(BorrowerFormType::class, $borrower);
         $form->handleRequest($request);

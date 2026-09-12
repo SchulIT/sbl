@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class AppSettingsAction extends AbstractController {
     public function __construct(private readonly SettingsManagerInterface     $settingsManager,
@@ -18,6 +19,7 @@ class AppSettingsAction extends AbstractController {
     }
 
     #[Route('/settings/app', name: 'app_settings')]
+    #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Request $request): RedirectResponse|Response {
         $clone = $this->settingsManager->createTemporaryCopy(AppSettings::class);
         $builder = $this->settingsFormFactory->createSettingsFormBuilder($clone);

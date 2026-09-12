@@ -8,12 +8,14 @@ use App\Repository\BookRepositoryInterface;
 use App\Repository\BorrowerRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
 use App\Repository\PaginationQuery;
+use App\Security\Voter\CheckoutVoter;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class IndexAction extends AbstractController {
 
@@ -28,8 +30,10 @@ class IndexAction extends AbstractController {
     }
 
     #[Route('/checkout', name: 'checkouts')]
+    #[IsGranted(CheckoutVoter::CHECKOUT)]
+    #[IsGranted(CheckoutVoter::RETURN)]
+    #[IsGranted(CheckoutVoter::SHOW_ANY)]
     public function __invoke(
-
         #[MapQueryParameter] int $page = 1,
         #[MapQueryParameter] int $limit = 25,
         #[MapQueryParameter(name: 'book', filter: FILTER_DEFAULT, flags: FILTER_FLAG_EMPTY_STRING_NULL | FILTER_NULL_ON_FAILURE)] string|null $bookUuid = null,

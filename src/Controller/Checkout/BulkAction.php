@@ -3,10 +3,12 @@
 namespace App\Controller\Checkout;
 
 use App\Checkout\Bulk\BulkManager;
+use App\Security\Voter\CheckoutVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class BulkAction extends AbstractController {
@@ -21,6 +23,8 @@ class BulkAction extends AbstractController {
     }
 
     #[Route('/checkout/bulk', name: 'checkouts_bulk', methods: ['POST'])]
+    #[IsGranted(CheckoutVoter::RETURN)]
+    #[IsGranted(CheckoutVoter::SHOW_ANY)]
     public function __invoke(
         Request $request
     ): RedirectResponse {
