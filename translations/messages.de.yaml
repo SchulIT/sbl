@@ -350,6 +350,7 @@ return_date:
 
 activation:
   label: Aktivierung
+  preview: Vorschau
   help: Hier können Bücher aktiviert werden. Die Aktivierung dient dazu, dass angelegte Exemplare auch tatsächlich beklebt wurden und somit im System entsprechend gezählt werden. Das ermöglicht es, Etiketten auf Vorrat zu drucken. Exemplare werden bei der erstmaligen Ausliehe automatisch aktiviert.
   success: '%count% Bücher wurden erfolgreich aktiviert'
 

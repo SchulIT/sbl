@@ -33,10 +33,11 @@
         </div>
     </div>
 
-    <div class="card" data-container="checkout">
-        <div class="card-header">{{ 'checkout.preview.label'|trans }}</div>
-        <div class="list-group list-group-flush" id="checkout_preview" data-select="#bulk_activation_request_copies" data-url="{{ path('xhr_activation') }}" data-maximum="{{ maximumNumberOfCopies }}"></div>
-    </div>
+    <div data-preview="preview"
+         class="preview"
+         data-url="{{ path('xhr_activation') }}"
+         data-select="#bulk_activation_request_copies"
+         data-maximum="{{ maximumNumberOfCopies }}"></div>
 
     <div class="buttons">
         <button type="submit" class="btn btn-sm btn-primary">

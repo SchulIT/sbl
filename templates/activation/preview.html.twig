@@ -1,39 +1,81 @@
-{% for copy in copies %}
+{% macro bookCopy(copy) %}
     {% set book = copy.book %}
-    <div class="list-group-item d-flex">
-        {% if book.coverFileName is not empty %}
-            <div class="me-2">
-                <img src="{{ vich_uploader_asset(book, 'cover') }}" class="me-2 align-self-start cover" alt="">
-            </div>
+
+    {% if book.coverFileName is not empty %}
+        <img src="{{ vich_uploader_asset(book, 'cover') }}" class="mb-1 cover d-block w-100" alt="">
+    {% endif %}
+
+    {% if book.barcodeTitle is empty %}
+        <div>{{ book.title }}</div>
+    {% endif %}
+
+    <a class="badge text-bg-primary text-decoration-none" href="{{ path('book_copy', { uuid: copy.uuid }) }}" target="_blank"><i class="fas fa-barcode"></i> {{ copy.barcodeId }}</a>
+
+    {% if book.barcodeTitle is not empty %}
+        <span class="badge text-bg-secondary text-wrap"><i class="fas fa-barcode"></i> {{ book.barcodeTitle }}</span>
+    {% endif %}
+{% endmacro %}
+
+{% macro bookComment(copy) %}
+    {% if copy.comment is not empty %}
+        <p>
+            <i class="fas fa-info-circle"></i> {{ copy.comment }}
+        </p>
+    {% endif %}
+{% endmacro %}
+
+{% set copiesToActivate = [ ] %}
+{% set copiesAlreadyActivated = [ ] %}
+
+{% for copy in copies %}
+    {% if copy.activated %}
+        {% set copiesAlreadyActivated = copiesAlreadyActivated|merge([ copy ]) %}
+    {% else %}
+        {% set copiesToActivate = copiesToActivate|merge([ copy ]) %}
+    {% endif %}
+{% endfor %}
+
+<div class="card">
+    <div class="card-header">
+        {{ 'activation.preview'|trans }}
+
+        <span class="badge text-bg-primary">{{ 'activation.label'|trans }}</span>
+
+        <span class="badge rounded-pill text-bg-primary">
+            <i class="fa-solid fa-book"></i> {{ copies|length }}
+        </span>
+
+        {% if copiesToActivate|length > 0 %}
+            <span class="badge rounded-pill text-bg-success">
+            <i class="fas fa-check"></i> {{ copiesToActivate|length }}
+        </span>
         {% endif %}
 
-        <div class="align-self-start flex-fill">
-            {{ book.title }}
-
-            <a class="badge text-bg-primary text-decoration-none" href="{{ path('book_copy', { uuid: copy.uuid }) }}" target="_blank"><i class="fas fa-barcode"></i> {{ copy.barcodeId }}</a>
-
-            {% if book.barcodeTitle is not empty %}
-                <span class="badge text-bg-secondary"><i class="fas fa-barcode"></i> {{ book.barcodeTitle }}</span>
-            {% endif %}
-
-            {% if book.subtitle is not empty %}
-                <span class="text-muted d-block">{{ book.subtitle }}</span>
-            {% endif %}
-
-            {% if copy.activated %}
-                <span class="badge text-bg-primary">{{ 'books.copies.activated'|trans }}</span>
-            {% else %}
-                <span class="badge text-bg-primary">{{ 'books.copies.not_activated.label'|trans }}</span>
-            {% endif %}
-
-
-            {% if copy.comment is not empty %}
-                <p>
-                    <i class="fas fa-info-circle"></i> {{ copy.comment }}
-                </p>
-            {% endif %}
-        </div>
-
-
+        {% if copiesAlreadyActivated|length > 0 %}
+            <span class="badge rounded-pill text-bg-warning">
+                <i class="fas fa-exclamation-triangle"></i> {{ copiesAlreadyActivated|length }}
+            </span>
+        {% endif %}
     </div>
-{% endfor %}
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-stretch">
+            {% for copy in copiesToActivate %}
+                <div class="copy mb-2 me-2 alert alert-success">
+                    {{ _self.bookCopy(copy) }}
+                    {{ _self.bookComment(copy) }}
+
+                    <span class="badge text-bg-primary">{{ 'books.copies.not_activated.label'|trans }}</span>
+                </div>
+            {% endfor %}
+
+            {% for copy in copiesAlreadyActivated %}
+                <div class="copy mb-2 me-2 alert alert-warning">
+                    {{ _self.bookCopy(copy) }}
+                    {{ _self.bookComment(copy) }}
+
+                    <span class="badge text-bg-warning">{{ 'books.copies.activated'|trans }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

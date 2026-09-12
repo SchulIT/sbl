@@ -5,7 +5,9 @@
         <img src="{{ vich_uploader_asset(book, 'cover') }}" class="mb-1 cover d-block w-100" alt="">
     {% endif %}
 
-    <div>{{ book.title }}</div>
+    {% if book.barcodeTitle is empty %}
+        <div>{{ book.title }}</div>
+    {% endif %}
 
     <a class="badge text-bg-primary text-decoration-none" href="{{ path('book_copy', { uuid: copy.uuid }) }}" target="_blank"><i class="fas fa-barcode"></i> {{ copy.barcodeId }}</a>
 
