@@ -67,6 +67,11 @@
         </div>
     {% endif %}
 
+    {% set canShowBorrower = is_granted('show-borrowers') %}
+    {% set canSearchBookCopy = is_granted('ROLE_BOOKS_ADMIN') or is_granted('ROLE_LENDER') %}
+    {% set canSearchBook = is_granted('ROLE_BOOKS_ADMIN')  %}
+
+    {% if canShowBorrower or canSearchBookCopy or canSearchBook %}
     <div class="row mb-2 g-4">
         {% if is_granted('show-borrowers') %}
             <div class="col">
@@ -128,6 +133,7 @@
             </div>
         {% endif %}
     </div>
+    {% endif %}
 
     {% for borrower in app.user.associatedBorrowers %}
         <div class="card mb-2">
