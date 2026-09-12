@@ -13,6 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class BulkSwapAction extends AbstractController {
@@ -25,6 +26,8 @@ class BulkSwapAction extends AbstractController {
     }
 
     #[Route('/swap', name: 'swap')]
+    #[IsGranted(CheckoutVoter::CHECKOUT)]
+    #[IsGranted(CheckoutVoter::RETURN)]
     public function __invoke(
         Request $request,
 
