@@ -55,7 +55,7 @@ class User implements UserInterface {
     /**
      * @var string[]
      */
-    #[ORM\Column(type: 'json')]
+    #[ORM\Column(type: 'json', options: ['default' => '[]'])]
     private array $data = [ ];
 
     public function __construct() {
