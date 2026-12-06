@@ -5,6 +5,7 @@ namespace App\Controller\Label;
 use App\Entity\LabelTemplate;
 use App\Form\LabelTemplateType;
 use App\Repository\LabelRepositoryInterface;
+use App\Security\Voter\LabelVoter;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

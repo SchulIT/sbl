@@ -7,13 +7,25 @@ use Closure;
 
 class ArrayUtils {
 
+    /**
+     * @param T[] $items
+     * @param Closure(T): void $closure
+     * @return void
+     * @template T
+     */
     public static function apply(iterable &$items, Closure $closure): void {
         foreach($items as $item) {
             $closure($item);
         }
     }
 
-    public static function first(iterable $items, Closure $predicate) {
+    /**
+     * @param T[] $items
+     * @param Closure(T): bool $predicate
+     * @return object|null
+     * @template T
+     */
+    public static function first(iterable $items, Closure $predicate): object|null {
         foreach($items as $item) {
             if($predicate($item) === true) {
                 return $item;
@@ -92,7 +104,10 @@ class ArrayUtils {
     /**
      * Returns all items of an array of object which are the same type as given.
      *
-     * @param array $items
+     * @param object[] $items
+     * @param class-string<T> $type
+     * @return T[]
+     * @template T
      */
     public static function filterByType(iterable $items, string $type): array {
         $result = [ ];
@@ -106,6 +121,11 @@ class ArrayUtils {
         return $result;
     }
 
+    /**
+     * @param T[] $items
+     * @return T[]
+     * @template T
+     */
     public static function unique(iterable $items) {
         $result = [ ];
 
@@ -118,6 +138,11 @@ class ArrayUtils {
         return $result;
     }
 
+    /**
+     * @param T[] $items
+     * @return T[]
+     * @template T
+     */
     public static function iterableToArray(iterable $items): array {
         if(is_array($items)) {
             return $items;
@@ -132,7 +157,13 @@ class ArrayUtils {
         return $array;
     }
 
-    public static function areEqual(iterable $iterableA, iterable $iterableB) {
+    /**
+     * @param T[] $iterableA
+     * @param T[] $iterableB
+     * @return bool
+     * @template T
+     */
+    public static function areEqual(iterable $iterableA, iterable $iterableB): bool {
         $arrayA = self::iterableToArray($iterableA);
         $arrayB = self::iterableToArray($iterableB);
 
@@ -145,6 +176,10 @@ class ArrayUtils {
 
     /**
      * Like array_intersect but compares using the === operator (and is thus capable of intersecting arrays of objects).
+     * @param T[] $iterableA
+     * @param T[] $iterableB
+     * @return T[]
+     * @template T
      */
     public static function intersect(iterable $iterableA, iterable $iterableB): array {
         return array_uintersect(
@@ -155,6 +190,7 @@ class ArrayUtils {
     }
 
     /**
+     * @param object[] $items
      * @return string[]
      */
     public static function toString(iterable $items): array {
@@ -167,11 +203,23 @@ class ArrayUtils {
         return $result;
     }
 
+    /**
+     * @param T $needle
+     * @param T[] $haystack
+     * @return bool
+     * @template T
+     */
     public static function inArray(mixed $needle, iterable $haystack): bool {
         return in_array($needle, self::iterableToArray($haystack), true);
     }
 
-    public static function remove(iterable $original, iterable $remove) {
+    /**
+     * @param T[] $original
+     * @param T[] $remove Items to remove
+     * @return T[]
+     * @template T
+     */
+    public static function remove(iterable $original, iterable $remove): array {
         $result = [ ];
 
         foreach($original as $enum) {

@@ -147,7 +147,7 @@ readonly class CheckoutManager {
         /** @var Checkout|null $lastCheckout */
         $lastCheckout = $copy->getCheckouts()->first() ?? null;
 
-        if($lastCheckout === null || $lastCheckout === false) {
+        if($lastCheckout === null) {
             return new ReturnResult(null, 0);
         }
 

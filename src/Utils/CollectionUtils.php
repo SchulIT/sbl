@@ -7,6 +7,13 @@ use Doctrine\Common\Collections\Collection;
 
 class CollectionUtils {
 
+    /**
+     * @param Collection<int|string, T> $collection
+     * @param T[] $addEntities
+     * @param Closure(T): string $idSelector
+     * @return void
+     * @template T
+     */
     public static function add(Collection $collection, array $addEntities, Closure $idSelector): void {
         $currentIds = array_map($idSelector, $collection->toArray());
         $addedIds = [ ];
@@ -22,7 +29,12 @@ class CollectionUtils {
     }
 
     /**
-     * Synchronises a Collection with $targetEntities based on the given $idSelector.
+     * Synchronizes a Collection with $targetEntities based on the given $idSelector.
+     * @param Collection<int|string, T> $collection
+     * @param T[] $targetEntities
+     * @param Closure(T): (string|int) $idSelector
+     * @param Closure(T, T): mixed|null $updateFunc
+     * @template T
      */
     public static function synchronize(Collection $collection, array $targetEntities, Closure $idSelector, Closure|null $updateFunc = null): void {
         $currentCollection = clone $collection;

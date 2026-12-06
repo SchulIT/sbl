@@ -174,4 +174,13 @@ class Book {
         $this->coverFileName = $coverFileName;
         return $this;
     }
+
+    public function getCreatedAt(): DateTime {
+        return $this->createdAt;
+    }
+
+    public function getUpdatedAt(): ?DateTime {
+        return $this->updatedAt;
+    }
+
 }

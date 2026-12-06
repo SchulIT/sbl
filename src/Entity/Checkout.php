@@ -24,7 +24,7 @@ class Checkout {
     private DateTime $start;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $end;
+    private ?DateTime $end = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comment;

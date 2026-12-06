@@ -19,7 +19,7 @@ class SearchCopyAction extends AbstractController {
             return $this->redirectToRoute('dashboard');
         }
 
-        $copy = $bookCopyRepository->findById($id);
+        $copy = $bookCopyRepository->findById(intval($id));
 
         if($copy === null) {
             $this->addFlash('error', 'dashboard.search.copy.error.not_found');

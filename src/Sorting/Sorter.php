@@ -19,9 +19,6 @@ class Sorter {
         }
     }
 
-    /**
-     * @param SortDirection|null $direction
-     */
     public function sort(array &$array, string $strategyService, SortDirection $direction = SortDirection::Ascending, bool $keepIndices = false): void {
         $strategy = $this->strategies[$strategyService] ?? null;
 

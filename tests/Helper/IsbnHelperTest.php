@@ -7,13 +7,13 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Validation;
 
 class IsbnHelperTest extends TestCase {
-    public function testGetHyphenatedIsbn13() {
+    public function testGetHyphenatedIsbn13(): void {
         $validator = Validation::createValidator();
         $isbnHelper = new IsbnHelper($validator);
         $this->assertEquals('978-3-12-733851-5', $isbnHelper->getHyphenatedIsbn13('9783127338515', '978-3-12'));
     }
 
-    public function testConvertToIsbn13() {
+    public function testConvertToIsbn13(): void {
         $validator = Validation::createValidator();
         $isbnHelper = new IsbnHelper($validator);
 

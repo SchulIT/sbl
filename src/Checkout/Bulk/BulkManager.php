@@ -14,6 +14,7 @@ readonly class BulkManager {
     private array $actions;
 
     public function __construct(
+        /** @var BulkActionInterface[] $actions */
         #[AutowireIterator(BulkActionInterface::AUTOCONFIGURE_TAG)] iterable $actions,
         private CheckoutRepositoryInterface $checkoutRepository,
     ) {
