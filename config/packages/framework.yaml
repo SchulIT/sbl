@@ -17,6 +17,13 @@ framework:
         cookie_lifetime: 0
         storage_factory_id: session.storage.factory.native
 
+    default_locale: de
+
+    http_client:
+        default_options:
+            headers:
+                'User-Agent': "%env(APP_NAME)%/%version%"
+
 when@test:
     framework:
         test: true
