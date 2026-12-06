@@ -7,6 +7,7 @@ use App\Entity\BookCopy;
 use App\Entity\Borrower;
 use App\Entity\Checkout;
 use DateTime;
+use DateTimeImmutable;
 
 interface CheckoutRepositoryInterface extends TransactionalRepositoryInterface {
 
@@ -16,23 +17,23 @@ interface CheckoutRepositoryInterface extends TransactionalRepositoryInterface {
      */
     public function findActiveByBorrower(Borrower $borrower): array;
 
-    public function setExpectedReturnDate(Book $book, DateTime $dueDate, bool $overrideExistingReturnDates = false, array $grades = [ ]): int;
+    public function setExpectedReturnDate(Book $book, DateTimeImmutable $dueDate, bool $overrideExistingReturnDates = false, array $grades = [ ]): int;
 
     public function countActive(): int;
 
     public function countAll(): int;
 
-    public function countOverdue(DateTime $today): int;
+    public function countOverdue(DateTimeImmutable $today): int;
 
     /**
      * @param PaginationQuery $paginationQuery
      * @param Book|null $book
      * @param string|null $grade
      * @param bool $onlyActive
-     * @param DateTime|null $todayForOverdue If this date is set, only checkouts with an expected return date BEFORE this date are returned
+     * @param DateTimeImmutable|null $todayForOverdue If this date is set, only checkouts with an expected return date BEFORE this date are returned
      * @return PaginatedResult<Checkout>
      */
-    public function findPaginated(PaginationQuery $paginationQuery, Book|null $book = null, string|null $grade = null, bool $onlyActive = true, DateTime|null $todayForOverdue = null): PaginatedResult;
+    public function findPaginated(PaginationQuery $paginationQuery, Book|null $book = null, string|null $grade = null, bool $onlyActive = true, DateTimeImmutable|null $todayForOverdue = null): PaginatedResult;
 
     /**
      * @param string[] $uuids

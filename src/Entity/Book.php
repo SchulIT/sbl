@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -55,13 +55,13 @@ class Book {
     #[ORM\Column(nullable: true)]
     private ?string $coverFileName = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Gedmo\Timestampable(on: 'create')]
-    private DateTime $createdAt;
+    private DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     ##[Gedmo\Timestampable(on: 'update')]
-    private ?DateTime $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * @var Collection<BookCopy>
@@ -160,7 +160,7 @@ class Book {
         if (null !== $cover) {
             // It is required that at least one field changes if you are using doctrine
             // otherwise the event listeners won't be called and the file is lost
-            $this->updatedAt = new DateTime();
+            $this->updatedAt = new DateTimeImmutable();
         }
 
         return $this;
@@ -175,11 +175,11 @@ class Book {
         return $this;
     }
 
-    public function getCreatedAt(): DateTime {
+    public function getCreatedAt(): DateTimeImmutable {
         return $this->createdAt;
     }
 
-    public function getUpdatedAt(): ?DateTime {
+    public function getUpdatedAt(): ?DateTimeImmutable {
         return $this->updatedAt;
     }
 

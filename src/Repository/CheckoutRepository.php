@@ -6,6 +6,7 @@ use App\Entity\Book;
 use App\Entity\Borrower;
 use App\Entity\Checkout;
 use DateTime;
+use DateTimeImmutable;
 use Override;
 use SortDirection;
 
@@ -51,7 +52,7 @@ class CheckoutRepository extends AbstractTransactionalRepository implements Chec
     }
 
     #[Override]
-    public function countOverdue(DateTime $today): int {
+    public function countOverdue(DateTimeImmutable $today): int {
         return $this->em->createQueryBuilder()
             ->select('COUNT(c)')
             ->from(Checkout::class, 'c')
@@ -63,7 +64,7 @@ class CheckoutRepository extends AbstractTransactionalRepository implements Chec
     }
 
     #[Override]
-    public function setExpectedReturnDate(Book $book, DateTime $dueDate, bool $overrideExistingReturnDates = false, array $grades = []): int {
+    public function setExpectedReturnDate(Book $book, DateTimeImmutable $dueDate, bool $overrideExistingReturnDates = false, array $grades = []): int {
         $qb = $this->em->createQueryBuilder()
             ->update(Checkout::class, 'c')
             ->set('c.expectedReturnDate', ':dueDate')
@@ -101,7 +102,7 @@ class CheckoutRepository extends AbstractTransactionalRepository implements Chec
     }
 
     #[Override]
-    public function findPaginated(PaginationQuery $paginationQuery, ?Book $book = null, ?string $grade = null, bool $onlyActive = true, DateTime|null $todayForOverdue = null): PaginatedResult {
+    public function findPaginated(PaginationQuery $paginationQuery, ?Book $book = null, ?string $grade = null, bool $onlyActive = true, DateTimeImmutable|null $todayForOverdue = null): PaginatedResult {
         $qb = $this->em->createQueryBuilder()
             ->select(['c', 'b', 'copy', 'book'])
             ->from(Checkout::class, 'c')

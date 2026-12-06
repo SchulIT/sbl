@@ -9,6 +9,7 @@ use App\Repository\BorrowerRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
 use App\Repository\PaginationQuery;
 use App\Security\Voter\CheckoutVoter;
+use DateTimeImmutable;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -51,7 +52,7 @@ class IndexAction extends AbstractController {
             $book = $this->bookRepository->findOneByUuid($bookUuid);
         }
 
-        $checkouts = $this->checkoutRepository->findPaginated(new PaginationQuery(page: $page, limit: $limit), $book, $grade, !$includePastCheckouts, $onlyShowOverdue ? $this->dateHelper->getToday() : null);
+        $checkouts = $this->checkoutRepository->findPaginated(new PaginationQuery(page: $page, limit: $limit), $book, $grade, !$includePastCheckouts, $onlyShowOverdue ? DateTimeImmutable::createFromMutable($this->dateHelper->getToday()) : null);
         $grades = $this->borrowerRepository->findGrades();
         $books = $this->bookRepository->findAll();
 
@@ -63,7 +64,7 @@ class IndexAction extends AbstractController {
             'books' => $books,
             'all' => $includePastCheckouts,
             'overdue' => $onlyShowOverdue,
-            'today' => $this->dateHelper->getToday(),
+            'today' => DateTimeImmutable::createFromMutable($this->dateHelper->getToday()),
             'bulkActions' => $this->bulkManager->getActions(),
             'bulkCsrfTokenId' => BulkAction::CSRF_TOKEN_ID
         ]);

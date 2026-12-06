@@ -3,6 +3,7 @@
 namespace App\Sorting;
 
 use App\Entity\Checkout;
+use DateTimeImmutable;
 use Override;
 use SchulIT\CommonBundle\Helper\DateHelper;
 
@@ -21,9 +22,9 @@ readonly class CheckoutStrategy implements SortingStrategyInterface {
     #[Override]
     public function compare($objectA, $objectB): int {
         // Overdue checkouts should be placed at the top
-        if($objectA->isOverdue($this->dateHelper->getToday()) === true && $objectB->isOverdue($this->dateHelper->getToday()) === false) {
+        if($objectA->isOverdue(DateTimeImmutable::createFromMutable($this->dateHelper->getToday())) === true && $objectB->isOverdue(DateTimeImmutable::createFromMutable($this->dateHelper->getToday())) === false) {
             return -1;
-        } else if($objectA->isOverdue($this->dateHelper->getToday()) === false && $objectB->isOverdue($this->dateHelper->getToday()) === true) {
+        } else if($objectA->isOverdue(DateTimeImmutable::createFromMutable($this->dateHelper->getToday())) === false && $objectB->isOverdue(DateTimeImmutable::createFromMutable($this->dateHelper->getToday())) === true) {
             return 1;
         }
 

@@ -2,15 +2,15 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 use SortDirection;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
-use Gedmo\Mapping\Annotation as Gedmo;
 
 #[ORM\Entity]
 class BookCopy {
@@ -34,12 +34,12 @@ class BookCopy {
     #[Assert\NotBlank(allowNull: true)]
     private string|null $comment;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Gedmo\Timestampable(on: 'create')]
-    private DateTime $createdAt;
+    private DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private DateTime|null $labelPrintedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private DateTimeImmutable|null $labelPrintedAt = null;
 
     /**
      * @var Collection<Checkout>
@@ -85,15 +85,15 @@ class BookCopy {
         return $this;
     }
 
-    public function getCreatedAt(): DateTime {
+    public function getCreatedAt(): DateTimeImmutable {
         return $this->createdAt;
     }
 
-    public function getLabelPrintedAt(): ?DateTime {
+    public function getLabelPrintedAt(): ?DateTimeImmutable {
         return $this->labelPrintedAt;
     }
 
-    public function setLabelPrintedAt(?DateTime $labelPrintedAt): BookCopy {
+    public function setLabelPrintedAt(?DateTimeImmutable $labelPrintedAt): BookCopy {
         $this->labelPrintedAt = $labelPrintedAt;
         return $this;
     }

@@ -5,6 +5,7 @@ namespace App\Controller\Checkout;
 use App\Checkout\MatrixOverview\OverviewGenerator;
 use App\Repository\BorrowerRepositoryInterface;
 use App\Security\Voter\CheckoutVoter;
+use DateTimeImmutable;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -40,7 +41,7 @@ class MatrixAction extends AbstractController {
             'grades' => $grades,
             'grade' => $grade,
             'overview' => $overview,
-            'today' => $this->dateHelper->getToday(),
+            'today' => DateTimeImmutable::createFromMutable($this->dateHelper->getToday()),
         ]);
     }
 }

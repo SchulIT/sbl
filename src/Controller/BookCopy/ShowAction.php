@@ -5,6 +5,7 @@ namespace App\Controller\BookCopy;
 use App\Entity\BookCopy;
 use App\Entity\Checkout;
 use App\Security\Voter\BookCopyVoter;
+use DateTimeImmutable;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,7 +28,7 @@ class ShowAction extends AbstractController {
             'book' => $copy->getBook(), // for convenience
             'activeCheckouts' => $activeCheckouts,
             'pastCheckouts' => $pastCheckouts,
-            'today' => $dateHelper->getToday()
+            'today' => DateTimeImmutable::createFromMutable($dateHelper->getToday()),
         ]);
     }
 }

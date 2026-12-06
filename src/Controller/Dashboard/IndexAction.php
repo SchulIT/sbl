@@ -10,6 +10,7 @@ use App\Repository\CheckoutRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
 use App\Sorting\CheckoutStrategy;
 use App\Sorting\Sorter;
+use DateTimeImmutable;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,7 +32,7 @@ class IndexAction extends AbstractController {
     public function indexAction(#[CurrentUser] User $user): Response {
         $totalCheckouts = $this->checkoutRepository->countAll();
         $activeCheckouts = $this->checkoutRepository->countActive();
-        $overdueCheckouts = $this->checkoutRepository->countOverdue($this->dateHelper->getToday());
+        $overdueCheckouts = $this->checkoutRepository->countOverdue(DateTimeImmutable::createFromMutable($this->dateHelper->getToday()));
         $borrowersCount = $this->borrowerRepository->countAll();
         $booksCount = $this->bookRepository->countAll();
         $copiesCount = $this->bookCopyRepository->countActivated();
@@ -53,7 +54,7 @@ class IndexAction extends AbstractController {
             'booksCount' => $booksCount,
             'copiesCount' => $copiesCount,
             'currentCheckouts' => $currentCheckouts,
-            'today' => $this->dateHelper->getToday()
+            'today' => DateTimeImmutable::createFromMutable($this->dateHelper->getToday()),
         ]);
     }
 }

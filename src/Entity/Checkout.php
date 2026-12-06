@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -20,17 +20,17 @@ class Checkout {
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Borrower $borrower = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private DateTime $start;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private DateTimeImmutable $start;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $end = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $end = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comment;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTime $expectedReturnDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $expectedReturnDate = null;
 
     public function __construct() {
         $this->uuid = Uuid::v4()->toString();
@@ -54,20 +54,20 @@ class Checkout {
         return $this;
     }
 
-    public function getStart(): DateTime {
+    public function getStart(): DateTimeImmutable {
         return $this->start;
     }
 
-    public function setStart(DateTime $start): Checkout {
+    public function setStart(DateTimeImmutable $start): Checkout {
         $this->start = $start;
         return $this;
     }
 
-    public function getEnd(): ?DateTime {
+    public function getEnd(): ?DateTimeImmutable {
         return $this->end;
     }
 
-    public function setEnd(DateTime $end): Checkout {
+    public function setEnd(DateTimeImmutable $end): Checkout {
         $this->end = $end;
         return $this;
     }
@@ -81,16 +81,16 @@ class Checkout {
         return $this;
     }
 
-    public function getExpectedReturnDate(): ?DateTime {
+    public function getExpectedReturnDate(): ?DateTimeImmutable {
         return $this->expectedReturnDate;
     }
 
-    public function setExpectedReturnDate(?DateTime $expectedReturnDate): Checkout {
+    public function setExpectedReturnDate(?DateTimeImmutable $expectedReturnDate): Checkout {
         $this->expectedReturnDate = $expectedReturnDate;
         return $this;
     }
 
-    public function isOverdue(DateTime $today): bool {
+    public function isOverdue(DateTimeImmutable $today): bool {
         if($this->getExpectedReturnDate() === null) {
             return false;
         }

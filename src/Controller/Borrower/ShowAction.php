@@ -5,6 +5,7 @@ namespace App\Controller\Borrower;
 use App\Entity\Borrower;
 use App\Entity\Checkout;
 use App\Security\Voter\BorrowerVoter;
+use DateTimeImmutable;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -28,7 +29,7 @@ class ShowAction extends AbstractController {
             'borrower' => $borrower,
             'activeCheckouts' => $activeCheckouts,
             'pastCheckouts' => $pastCheckouts,
-            'today' => $dateHelper->getToday()
+            'today' => DateTimeImmutable::createFromMutable($dateHelper->getToday()),
         ]);
     }
 }
