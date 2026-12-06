@@ -11,6 +11,7 @@ framework:
 
     session:
         handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
+        isolate_attributes: true
         cookie_secure: auto
         cookie_samesite: lax
         cookie_lifetime: 0
