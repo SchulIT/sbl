@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -44,7 +45,7 @@ class BookCopy {
      * @var Collection<Checkout>
      */
     #[ORM\OneToMany(targetEntity: Checkout::class, mappedBy: 'bookCopy')]
-    #[ORM\OrderBy(['id' => 'DESC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Descending])]
     private Collection $checkouts;
 
     public function __construct() {
