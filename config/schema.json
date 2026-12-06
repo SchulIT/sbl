@@ -6689,6 +6689,187 @@
                 },
                 "additionalProperties": false
             },
+            "nelmio_api_doc": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "type_info": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Use the symfony/type-info component for determining types."
+                    },
+                    "use_validation_groups": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "If true, `groups` passed to #[Model] attributes will be used to limit validation constraints"
+                    },
+                    "operation_id_generation": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "!php/enum Nelmio\\ApiDocBundle\\Describer\\OperationIdGeneration::ALWAYS_PREPEND",
+                                    "always_prepend",
+                                    "!php/enum Nelmio\\ApiDocBundle\\Describer\\OperationIdGeneration::CONDITIONALLY_PREPEND",
+                                    "conditionally_prepend",
+                                    "!php/enum Nelmio\\ApiDocBundle\\Describer\\OperationIdGeneration::NO_PREPEND",
+                                    "no_prepend",
+                                    "always_prepend",
+                                    "conditionally_prepend",
+                                    "no_prepend"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": "always_prepend",
+                        "description": "How to generate operation ids"
+                    },
+                    "cache": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "pool": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "define cache pool to use"
+                            },
+                            "item_id": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "define cache item id"
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "documentation": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable"
+                        },
+                        "description": "The documentation used as base",
+                        "examples": [
+                            {
+                                "info": {
+                                    "title": "My App"
+                                }
+                            }
+                        ]
+                    },
+                    "media_types": {
+                        "$ref": "#/$defs/types/array_null",
+                        "items": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "default": [
+                            "json"
+                        ],
+                        "description": "List of enabled Media Types"
+                    },
+                    "html_config": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "assets_mode": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "cdn"
+                            },
+                            "swagger_ui_config": {
+                                "$ref": "#/$defs/types/object_null",
+                                "description": "https://swagger.io/docs/open-source-tools/swagger-ui/usage/configuration/"
+                            },
+                            "redocly_config": {
+                                "$ref": "#/$defs/types/object_null",
+                                "description": "https://redocly.com/docs/redoc/config/"
+                            },
+                            "scalar_config": {
+                                "$ref": "#/$defs/types/object_null",
+                                "description": "https://scalar.com/products/api-references/configuration"
+                            },
+                            "stoplight_config": {
+                                "$ref": "#/$defs/types/object_null",
+                                "description": "https://docs.stoplight.io/docs/elements/b074dc47b2826-elements-configuration-options"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "assets_mode": "cdn",
+                            "swagger_ui_config": [],
+                            "redocly_config": [],
+                            "scalar_config": [],
+                            "stoplight_config": []
+                        },
+                        "description": "UI configuration options"
+                    },
+                    "areas": {
+                        "$ref": "#/$defs/types/variable",
+                        "default": {
+                            "default": {
+                                "path_patterns": [],
+                                "host_patterns": [],
+                                "with_attribute": false,
+                                "documentation": [],
+                                "name_patterns": [],
+                                "disable_default_routes": false,
+                                "cache": [],
+                                "security": []
+                            }
+                        },
+                        "description": "Filter the routes that are documented"
+                    },
+                    "models": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "use_jms": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false
+                            },
+                            "names": {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/object_null",
+                                    "properties": {
+                                        "alias": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "type": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "groups": {
+                                            "$ref": "#/$defs/types/variable",
+                                            "default": null
+                                        },
+                                        "options": {
+                                            "$ref": "#/$defs/types/variable",
+                                            "default": null
+                                        },
+                                        "serializationContext": {
+                                            "$ref": "#/$defs/types/array_null",
+                                            "items": {
+                                                "$ref": "#/$defs/types/variable"
+                                            }
+                                        },
+                                        "areas": {
+                                            "$ref": "#/$defs/types/array_null",
+                                            "items": {
+                                                "$ref": "#/$defs/types/scalar"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "alias",
+                                        "type"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "use_jms": false,
+                            "names": []
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
             "notifier": {
                 "anyOf": [
                     {
@@ -12269,6 +12450,9 @@
         "monolog": {
             "$ref": "#/$defs/nodes/monolog"
         },
+        "nelmio_api_doc": {
+            "$ref": "#/$defs/nodes/nelmio_api_doc"
+        },
         "notifier": {
             "$ref": "#/$defs/nodes/notifier"
         },
@@ -12380,6 +12564,9 @@
                 },
                 "monolog": {
                     "$ref": "#/$defs/nodes/monolog"
+                },
+                "nelmio_api_doc": {
+                    "$ref": "#/$defs/nodes/nelmio_api_doc"
                 },
                 "notifier": {
                     "$ref": "#/$defs/nodes/notifier"
@@ -12495,6 +12682,9 @@
                 "monolog": {
                     "$ref": "#/$defs/nodes/monolog"
                 },
+                "nelmio_api_doc": {
+                    "$ref": "#/$defs/nodes/nelmio_api_doc"
+                },
                 "notifier": {
                     "$ref": "#/$defs/nodes/notifier"
                 },
@@ -12609,6 +12799,9 @@
                 },
                 "monolog": {
                     "$ref": "#/$defs/nodes/monolog"
+                },
+                "nelmio_api_doc": {
+                    "$ref": "#/$defs/nodes/nelmio_api_doc"
                 },
                 "notifier": {
                     "$ref": "#/$defs/nodes/notifier"

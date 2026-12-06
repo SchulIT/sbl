@@ -88,6 +88,19 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             );
     }
 
+    public function findExternalByType(BorrowerType $type): array {
+        return $this->em->createQueryBuilder()
+            ->select('b')
+            ->from(Borrower::class, 'b')
+            ->where('b.type = :type')
+            ->andWhere('b.barcodeId IS NOT NULL')
+            ->setParameter('type', $type)
+            ->orderBy('b.lastname', SortDirection::Ascending)
+            ->addOrderBy('b.firstname', SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findAllByGrade(string $grade): array {
         return $this->em->getRepository(Borrower::class)
             ->findBy(

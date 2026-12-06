@@ -8,10 +8,20 @@ security:
       entity:
         class: App\Entity\User
         property: idpIdentifier
+    import:
+      memory:
+        users:
+          import: { password: '', roles: [ 'ROLE_IMPORT' ] }
   firewalls:
     dev:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
+    import:
+      pattern: ^/api/import
+      provider: import
+      custom_authenticators:
+        - App\Security\ImportUserAuthenticator
+      stateless: true
     login:
       pattern: ^/saml/(login|discovery|metadata.xml)$
     logout:
@@ -45,6 +55,7 @@ security:
     - { path: ^/saml/(login|discovery|metadata.xml)$, roles: PUBLIC_ACCESS }
     - { path: ^/autoconfig, roles: PUBLIC_ACCESS }
     - { path: ^/(admin|settings), roles: ROLE_ADMIN }
+    - { path: ^/api/import, roles: ROLE_IMPORT }
     - { path: ^, roles: ROLE_USER}
 
 when@test:

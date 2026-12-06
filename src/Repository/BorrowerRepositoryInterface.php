@@ -28,6 +28,12 @@ interface BorrowerRepositoryInterface extends TransactionalRepositoryInterface {
     public function findByType(BorrowerType $type): array;
 
     /**
+     * @param BorrowerType $type
+     * @return Borrower[]
+     */
+    public function findExternalByType(BorrowerType $type): array;
+
+    /**
      * @return string[]
      */
     public function findGrades(): array;

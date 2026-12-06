@@ -84,8 +84,18 @@ class CsvImporter {
 
         /** @var Borrower $borrower */
         foreach($toRemove as $borrower) {
-            $this->checkoutManager->endAllActiveCheckoutsForBorrower($borrower);
-            $this->borrowerRepository->remove($borrower);
+            if($borrower->getType() === BorrowerType::Student) {
+                $borrower->setGrade('gelöscht');
+                $this->borrowerRepository->persist($borrower);
+            }
+        }
+
+        if($remove === true) {
+            /** @var Borrower $borrower */
+            foreach($toRemove as $borrower) {
+                $this->checkoutManager->endAllActiveCheckoutsForBorrower($borrower);
+                $this->borrowerRepository->remove($borrower);
+            }
         }
 
         $this->borrowerRepository->commit();
