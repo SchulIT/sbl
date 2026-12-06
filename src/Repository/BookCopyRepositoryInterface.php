@@ -32,7 +32,7 @@ interface BookCopyRepositoryInterface extends TransactionalRepositoryInterface {
      * @param PaginationQuery $paginationQuery
      * @return PaginatedResult<BookCopy>
      */
-    public function findByBookPaginated(Book $book, bool $onlyNotPrinted = false, PaginationQuery $paginationQuery): PaginatedResult;
+    public function findByBookPaginated(Book $book, PaginationQuery $paginationQuery, bool $onlyNotPrinted = false): PaginatedResult;
 
     public function countNotAvailableByBook(Book $book): int;
 

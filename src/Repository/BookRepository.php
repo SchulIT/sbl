@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Book;
 use Doctrine\ORM\EntityManagerInterface;
+use SortDirection;
 
 class BookRepository extends AbstractRepository implements BookRepositoryInterface{
 
@@ -25,7 +26,7 @@ class BookRepository extends AbstractRepository implements BookRepositoryInterfa
         $qb = $this->em->createQueryBuilder()
             ->select(['b'])
             ->from(Book::class, 'b')
-            ->orderBy('b.title', 'ASC');
+            ->orderBy('b.title', SortDirection::Ascending);
 
         if(!empty($searchQuery)) {
             $qb->where('b.title LIKE :searchQuery')
@@ -40,7 +41,7 @@ class BookRepository extends AbstractRepository implements BookRepositoryInterfa
     public function findAll(): array {
         return $this->em->getRepository(Book::class)->findBy(
             [],
-            ['title' => 'asc']
+            ['title' => SortDirection::Ascending]
         );
     }
 

@@ -5,6 +5,7 @@ namespace App\Security\Voter;
 use App\Entity\Book;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 class BookVoter extends Voter {
@@ -25,7 +26,7 @@ class BookVoter extends Voter {
             || ($subject instanceof Book && in_array($attribute, [self::EDIT, self::REMOVE, self::SHOW]));
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, Vote|null $vote = null): bool {
         if($attribute === self::SHOW || $attribute === self::SHOW_ANY) {
             return $this->accessDecisionManager->decide($token, [ 'ROLE_LENDER' ]) || $this->accessDecisionManager->decide($token, [ 'ROLE_BOOK_ADMIN' ]);
         }

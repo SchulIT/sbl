@@ -30,7 +30,7 @@ class BookCopyVoter extends Voter {
             || ($subject instanceof BookCopy && in_array($attribute, [self::EDIT, self::REMOVE, self::CHECKOUT, self::RETURN, self::SHOW]));
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, Vote|null $vote = null): bool {
         switch($attribute) {
             case self::ADD:
                 return $this->canAdd($token);

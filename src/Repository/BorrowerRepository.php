@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Borrower;
 use App\Entity\BorrowerType;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use SortDirection;
 
 class BorrowerRepository extends AbstractTransactionalRepository implements BorrowerRepositoryInterface {
 
@@ -28,8 +29,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->from(Borrower::class, 'p')
             ->where('p.type IN (:types)')
             ->setParameter('types', $types)
-            ->orderBy('p.lastname', 'asc')
-            ->addOrderBy('p.firstname', 'asc');
+            ->orderBy('p.lastname', SortDirection::Ascending)
+            ->addOrderBy('p.firstname', SortDirection::Ascending);
 
         if($grade !== null) {
             $qb->andWhere('p.grade = :grade')->setParameter('grade', $grade);
@@ -68,8 +69,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->findBy(
                 [],
                 [
-                    'lastname' => 'asc',
-                    'firstname' => 'asc'
+                    'lastname' => SortDirection::Ascending,
+                    'firstname' => SortDirection::Ascending
                 ]
             );
     }
@@ -81,8 +82,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
                     'type' => $type
                 ],
                 [
-                    'lastname' => 'asc',
-                    'firstname' => 'asc'
+                    'lastname' => SortDirection::Ascending,
+                    'firstname' => SortDirection::Ascending
                 ]
             );
     }
@@ -94,8 +95,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
                     'grade' => $grade
                 ],
                 [
-                    'lastname' => 'asc',
-                    'firstname' => 'asc'
+                    'lastname' => SortDirection::Ascending,
+                    'firstname' => SortDirection::Ascending
                 ]
             );
     }
@@ -105,7 +106,7 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->select('DISTINCT p.grade')
             ->from(Borrower::class, 'p')
             ->where('p.grade IS NOT NULL')
-            ->orderBy('p.grade', 'asc');
+            ->orderBy('p.grade', SortDirection::Ascending);
 
         return array_column($qb->getQuery()->getScalarResult(), 'grade');
     }

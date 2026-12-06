@@ -7,6 +7,7 @@ use App\Entity\Borrower;
 use App\Entity\Checkout;
 use DateTime;
 use Override;
+use SortDirection;
 
 class CheckoutRepository extends AbstractTransactionalRepository implements CheckoutRepositoryInterface {
 
@@ -107,8 +108,8 @@ class CheckoutRepository extends AbstractTransactionalRepository implements Chec
             ->leftJoin('c.borrower', 'b')
             ->leftJoin('c.bookCopy', 'copy')
             ->leftJoin('copy.book', 'book')
-            ->orderBy('b.lastname', 'asc')
-            ->addOrderBy('b.firstname', 'asc');
+            ->orderBy('b.lastname', SortDirection::Ascending)
+            ->addOrderBy('b.firstname', SortDirection::Ascending);
 
         $qbInner = $this->em->createQueryBuilder()
             ->select('cInner.id')

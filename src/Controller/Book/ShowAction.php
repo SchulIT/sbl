@@ -47,7 +47,7 @@ class ShowAction extends AbstractController {
             ]);
         }
 
-        $copies = $copyRepository->findByBookPaginated($book, $onlyNotPrinted, new PaginationQuery(page: $page, limit: $limit));
+        $copies = $copyRepository->findByBookPaginated($book, new PaginationQuery(page: $page, limit: $limit), $onlyNotPrinted);
 
         return $this->render('books/show.html.twig', [
             'book' => $book,

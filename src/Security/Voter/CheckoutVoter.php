@@ -4,6 +4,7 @@ namespace App\Security\Voter;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 class CheckoutVoter extends Voter {
@@ -23,7 +24,7 @@ class CheckoutVoter extends Voter {
             || $attribute === self::RETURN_DATE;
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, Vote|null $vote = null): bool {
         if($attribute === self::RETURN_DATE) {
             return $this->accessDecisionManager->decide($token, ['ROLE_ADMIN']);
         }

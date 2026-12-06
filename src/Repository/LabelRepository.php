@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\LabelTemplate;
+use SortDirection;
 
 class LabelRepository extends AbstractRepository implements LabelRepositoryInterface {
 
@@ -14,7 +15,7 @@ class LabelRepository extends AbstractRepository implements LabelRepositoryInter
 
     public function findAll(): array {
         return $this->em->getrepository(LabelTemplate::class)->findBy([], [
-            'name' => 'asc'
+            'name' => SortDirection::Ascending
         ]);
     }
 

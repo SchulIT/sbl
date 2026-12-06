@@ -4,6 +4,7 @@ namespace App\Form\Autocomplete;
 
 use App\Entity\Book;
 use Doctrine\ORM\EntityRepository;
+use SortDirection;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\Autocomplete\Form\AsEntityAutocompleteField;
@@ -26,8 +27,8 @@ class BookAutocompleteField extends AbstractType {
             ],
             'query_builder' => function(EntityRepository $repository) {
                 return $repository->createQueryBuilder('b')
-                    ->orderBy('b.title', 'ASC')
-                    ->addOrderBy('b.subtitle', 'ASC');
+                    ->orderBy('b.title', SortDirection::Ascending)
+                    ->addOrderBy('b.subtitle', SortDirection::Ascending);
             },
             'choice_label' => 'title',
             'additional_attributes' => function(Book $book) {

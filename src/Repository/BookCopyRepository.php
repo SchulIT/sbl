@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Book;
 use App\Entity\BookCopy;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use SortDirection;
 
 class BookCopyRepository extends AbstractTransactionalRepository implements BookCopyRepositoryInterface {
 
@@ -23,7 +24,7 @@ class BookCopyRepository extends AbstractTransactionalRepository implements Book
                     'book' => $book
                 ],
                 [
-                    'createdAt' => 'ASC'
+                    'createdAt' => SortDirection::Ascending
                 ]
             );
     }
@@ -38,13 +39,13 @@ class BookCopyRepository extends AbstractTransactionalRepository implements Book
             ->getResult();
     }
 
-    public function findByBookPaginated(Book $book, bool $onlyNotPrinted = false, PaginationQuery $paginationQuery): PaginatedResult {
+    public function findByBookPaginated(Book $book, PaginationQuery $paginationQuery, bool $onlyNotPrinted = false): PaginatedResult {
         $qb = $this->em->createQueryBuilder()
             ->select(['c', 'b'])
             ->from(BookCopy::class, 'c')
             ->leftJoin('c.book', 'b')
-            ->orderBy('c.createdAt', 'ASC')
-            ->addOrderBy('c.id', 'ASC')
+            ->orderBy('c.createdAt', SortDirection::Ascending)
+            ->addOrderBy('c.id', SortDirection::Ascending)
             ->where('c.book = :book')
             ->setParameter('book', $book);
 

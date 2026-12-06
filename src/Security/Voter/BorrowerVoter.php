@@ -28,7 +28,7 @@ class BorrowerVoter extends Voter {
             || ($subject instanceof Borrower && in_array($attribute, [self::EDIT, self::REMOVE, self::SHOW]));
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool {
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, Vote|null $vote = null): bool {
         if($attribute === self::SHOW_ANY || $attribute === self::SHOW) {
             return $this->accessDecisionManager->decide($token, ['ROLE_LENDER']);
         }
