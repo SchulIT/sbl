@@ -20,5 +20,5 @@ class Borrower {
     #[Assert\Length(max: 255)]
     public string $email;
 
-    public string|null $grade;
+    public string|null $grade = null;
 }
