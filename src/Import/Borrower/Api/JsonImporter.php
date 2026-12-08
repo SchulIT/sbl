@@ -2,19 +2,19 @@
 
 namespace App\Import\Borrower\Api;
 
+use App\Checkout\CheckoutManager;
 use App\Entity\Borrower;
 use App\Entity\BorrowerType;
 use App\Import\Borrower\Api\Dto\ImportBorrowerRequest;
 use App\Import\Borrower\Api\Dto\ImportResult;
 use App\Repository\BorrowerRepositoryInterface;
-use App\Repository\CheckoutRepositoryInterface;
 use App\Utils\ArrayUtils;
 
 readonly class JsonImporter {
 
     public function __construct(
         private BorrowerRepositoryInterface $repository,
-        private CheckoutRepositoryInterface $checkoutRepository,
+        private CheckoutManager $checkoutManager
     ) {
 
     }
@@ -77,17 +77,14 @@ readonly class JsonImporter {
         }
 
         $removed = [ ];
-        $notRemoved = [ ];
 
         if($request->removeNonExisting === true) {
             /** @var Borrower $borrower */
             foreach($toRemove as $borrower) {
-                if($this->checkoutRepository->hasActiveCheckouts($borrower)) {
-                    $notRemoved[] = $borrower;
-                } else {
-                    $this->repository->remove($borrower);
-                    $removed[] = $borrower;
-                }
+                $this->checkoutManager->endAllActiveCheckoutsForBorrower($borrower);
+                $this->repository->remove($borrower);
+
+                $removed[] = $borrower;
             }
         }
 
@@ -97,7 +94,7 @@ readonly class JsonImporter {
             count($toAdd),
             count($toUpdate),
             count($removed),
-            count($notRemoved)
+            0
         );
     }
 }
